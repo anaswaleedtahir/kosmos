@@ -7,8 +7,8 @@ This is a learning project. Decisions are documented as ADRs in `docs/adr/` — 
 [ Browser ] → [ Next.js (BFF) ] → [ FastAPI services ]
                                    ├── iam-service        :8000   Auth, RBAC, JWKS
                                    ├── catalog-service    :8001   Products, search
-                                   ├── order-service      :8002   Cart, orders, payments
-                                   └── notification-service :8003  Async event consumers
+                                   ├── order-service      :8002   Cart, orders, payments (planned)
+                                   └── notification-service :8003  Async event consumers (planned)
                                          ↑
                                    [ GCP Pub/Sub ]
 ```
@@ -20,10 +20,12 @@ Each service owns its own database. Services authenticate requests independently
 |---------|------|----------------|
 | `iam-service` | 8000 | Auth, RBAC, audit log |
 | `catalog-service` | 8001 | Product catalog |
-| `order-service` | 8002 | Order lifecycle |
-| `notification-service` | 8003 | Event-driven notifications via Pub/Sub |
+| `order-service` | 8002 | Order lifecycle (planned, not built yet) |
+| `notification-service` | 8003 | Event-driven notifications via Pub/Sub (planned, not built yet) |
 
-Shared packages live in `packages/`. Frontend apps (web, mobile) are placeholders in `apps/`.
+Shared packages live in `packages/`. The Next.js storefront lives in `apps/web`; checkout is mocked in the browser until `order-service` exists.
+
+**Status:** `iam-service` and `catalog-service` are built. `order-service` and `notification-service` are planned, so nothing consumes the published events yet.
 
 ## Bootstrap
 

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [iam-service, catalog-service]
+    env:
+      # Placeholders so settings load; unit tests never connect to these.
+      DATABASE_URL: postgresql+asyncpg://u:p@localhost:5432/test
+      REDIS_URL: redis://localhost:6379/0
+      GCP_PROJECT_ID: test
+      PUBSUB_TOPIC_ID: test
+      IAM_JWKS_URL: http://localhost:8000/.well-known/jwks.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-packages --locked
+      - run: uv run --no-sync pytest tests/unit -q
+        working-directory: services/${{ matrix.service }}
